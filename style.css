@@ -837,6 +837,7 @@ input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; marg
 .aff-name { font-size: 13px; font-weight: 800; letter-spacing: -0.02em; }
 .aff-desc { font-size: 11px; color: var(--text-weak); line-height: 1.45; }
 .aff-cta { margin-top: 7px; font-size: 10.5px; font-weight: 800; color: var(--blue-deep); }
+.affiliate-disclosure { margin: 8px 0 0; font-size: 10.5px; line-height: 1.5; color: var(--text-weak); }
 
 /* ── 푸터 / 고정 바 ────────────────────────────────── */
 .footer { padding: 22px 0 104px; }

@@ -849,6 +849,7 @@ input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; marg
 .aff-name { font-size: 13px; font-weight: 800; letter-spacing: -0.02em; }
 .aff-desc { font-size: 11px; color: var(--text-weak); line-height: 1.45; }
 .aff-cta { margin-top: 7px; font-size: 10.5px; font-weight: 800; color: var(--blue-deep); }
+.affiliate-disclosure { margin: 8px 0 0; font-size: 10.5px; line-height: 1.5; color: var(--text-weak); }
 
 /* ── 푸터 / 고정 바 ────────────────────────────────── */
 .footer { padding: 22px 0 104px; }
@@ -908,6 +909,13 @@ input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; marg
   .card { padding: 18px 14px; }
   .presets { grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); }
   .hero { padding-top: 30px; }
+}
+
+@media (max-width: 360px) {
+  .preset { font-size: 11.5px; letter-spacing: -0.03em; }
+  .p-emoji { font-size: 17px; }
+  .p-w { font-size: 10px; }
+  .seg-sub { display: none; }
 }
 
 @media (min-width: 720px) {
@@ -1170,20 +1178,21 @@ a:focus-visible {
     <div class="affiliate">
       <p class="affiliate-title">같이 보면 좋은 안전 용품</p>
       <div class="affiliate-grid">
-        <!-- 제휴 링크 자리: href에 쿠팡 파트너스·네이버 쇼핑 커넥트 링크를 넣으세요. -->
-        <a class="affiliate-card" href="#" data-slot="affiliate-1">
+        <!-- 제휴 링크: 쿠팡 파트너스 단축 URL (2026-11-25 발급, 기본값 채널) -->
+        <a class="affiliate-card" href="https://link.coupang.com/a/iW6HMwDHRA" target="_blank" rel="noopener sponsored" data-slot="affiliate-1">
           <span class="aff-thumb" aria-hidden="true">🔌</span>
-          <span class="aff-name">고용량 누전차단 멀티탭</span>
-          <span class="aff-desc">4,000W·16A, 개별 스위치</span>
-          <span class="aff-cta">제휴 링크 자리</span>
+          <span class="aff-name">파워존 4000W 멀티탭</span>
+          <span class="aff-desc">개별 스위치·과부하 차단 4구</span>
+          <span class="aff-cta">쿠팡에서 보기 →</span>
         </a>
-        <a class="affiliate-card" href="#" data-slot="affiliate-2">
+        <a class="affiliate-card" href="https://link.coupang.com/a/iW6CYT26jk" target="_blank" rel="noopener sponsored" data-slot="affiliate-2">
           <span class="aff-thumb" aria-hidden="true">⚡</span>
-          <span class="aff-name">대기전력 차단 멀티탭</span>
-          <span class="aff-desc">대기전력 10% 줄이기</span>
-          <span class="aff-cta">제휴 링크 자리</span>
+          <span class="aff-name">티피링크 스마트 플러그</span>
+          <span class="aff-desc">16A, 소비전력 측정</span>
+          <span class="aff-cta">쿠팡에서 보기 →</span>
         </a>
       </div>
+      <p class="affiliate-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
     </div>
   </section>
 </main>
