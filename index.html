@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>가전 전기요금 계산기 · 누진제 청구액과 멀티탭 용량 안전 진단</title>
 <meta name="description" content="가전별 소비전력으로 한 달 전기 사용량과 주택용 누진제 청구액을 계산하고, 같은 멀티탭에 꽂았을 때 전류·용량이 안전한지 진단합니다. 2026년 4분기 한전 요금 기준." />
-<meta name="theme-color" content="#f2f4f6" />
+<meta name="theme-color" content="#f6f3ec" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="가전 전기요금 계산기 · 멀티탭 용량 안전 진단" />
 <meta property="og:description" content="쓰는 가전만 고르면 이번 달 청구액이 얼마나 늘어나는지, 한 멀티탭에 꽂아도 되는지 바로 나옵니다." />
@@ -14,22 +14,34 @@
 <body>
 <a class="skip-link" href="#calc">본문으로 바로가기</a>
 
-<header class="hero">
-  <div class="wrap">
-    <p class="badge"><span class="badge-dot" aria-hidden="true"></span>2026년 4분기 한전 요금 기준 · 11월 20일 확인</p>
-    <h1>가전 전기요금<br class="br-mobile" /> 계산기</h1>
-    <p class="lede">쓰는 가전만 고르면 <strong>이번 달 청구액이 얼마나 늘어나는지</strong>, 그 가전들을 <strong>한 멀티탭에 꽂아도 되는지</strong> 바로 계산합니다.</p>
+<header class="masthead">
+  <div class="wrap masthead-in">
+    <span class="wordmark">살림비용노트</span>
+    <span class="masthead-meta">주택용 전력 · 2026년 4분기 요금</span>
   </div>
 </header>
 
-<main class="wrap" id="calc">
+<header class="hero">
+  <div class="wrap hero-in">
+    <p class="eyebrow">전기요금 · 멀티탭 안전</p>
+    <h1>가전 전기요금 계산기</h1>
+    <p class="lede">쓰는 가전만 고르면 <strong>이번 달 청구액이 얼마나 늘어나는지</strong>, 그 가전들을 <strong>한 멀티탭에 꽂아도 되는지</strong> 바로 계산합니다.</p>
+    <dl class="hero-facts">
+      <div><dt>요금 기준</dt><dd>2026-11-20 확인</dd></div>
+      <div><dt>연료비조정</dt><dd>+5.0원/kWh</dd></div>
+      <div><dt>가전 프리셋</dt><dd>16종</dd></div>
+    </dl>
+  </div>
+</header>
+
+<main class="wrap grid" id="calc">
 
   <!-- 1. 우리 집 기준 -->
-  <section class="card" aria-labelledby="h-base">
-    <div class="card-head">
-      <span class="step" aria-hidden="true">1</span>
+  <section class="panel" id="base" aria-labelledby="h-base">
+    <header class="panel-head">
       <h2 id="h-base">우리 집 기준</h2>
-    </div>
+      <p class="panel-sub">계약 종류와 지금 사용량을 넣습니다.</p>
+    </header>
 
     <div class="field">
       <span class="field-label" id="label-type">주거 형태</span>
@@ -47,7 +59,7 @@
 
     <div class="field">
       <span class="field-label" id="label-season">계절</span>
-      <div class="segmented" role="group" aria-labelledby="label-season" id="season-seg">
+      <div class="segmented segmented-3" role="group" aria-labelledby="label-season" id="season-seg">
         <button type="button" data-season="other" aria-pressed="true">기타 계절</button>
         <button type="button" data-season="summer" aria-pressed="false">하계 7~8월</button>
         <button type="button" data-season="winter" aria-pressed="false">동계 12~2월</button>
@@ -73,12 +85,11 @@
   </section>
 
   <!-- 2. 가전 -->
-  <section class="card" aria-labelledby="h-appliance">
-    <div class="card-head">
-      <span class="step" aria-hidden="true">2</span>
+  <section class="panel" id="appliances" aria-labelledby="h-appliance">
+    <header class="panel-head">
       <h2 id="h-appliance">쓰는 가전 고르기</h2>
-    </div>
-    <p class="hint hint-top">가전을 누르면 아래 목록에 추가됩니다. 사용 시간과 일수는 직접 고칠 수 있어요. 냉장고는 소비전력 변동이 커서 상시 50W(월 36kWh)로 계산합니다.</p>
+      <p class="panel-sub">누르면 아래 목록에 추가됩니다. 사용 시간과 일수는 직접 고칠 수 있어요. 냉장고는 소비전력 변동이 커서 상시 50W(월 36kWh)로 계산합니다.</p>
+    </header>
     <div class="presets" id="presets"></div>
 
     <div class="selected" id="selected"></div>
@@ -105,11 +116,11 @@
   </section>
 
   <!-- 3. 결과 -->
-  <section class="card result-card" id="result-card" aria-labelledby="h-result">
-    <div class="card-head">
-      <span class="step" aria-hidden="true">3</span>
+  <section class="panel result" id="result-card" aria-labelledby="h-result">
+    <header class="panel-head">
       <h2 id="h-result">이번 달 예상 청구액</h2>
-    </div>
+      <span class="tier-badge" id="tier-badge">—</span>
+    </header>
 
     <div class="big-money">
       <span class="big-label">총 예상 청구액</span>
@@ -118,11 +129,9 @@
     </div>
 
     <div class="compare" id="compare" hidden>
-      <div class="compare-row">
-        <span>지금 사용량</span><strong id="compare-before">—</strong>
-      </div>
-      <div class="compare-row after">
-        <span>가전 추가 후</span><strong id="compare-after">—</strong>
+      <div class="compare-legend">
+        <span><i class="sw sw-before"></i>지금 <b id="compare-before">—</b></span>
+        <span><i class="sw sw-after"></i>가전 추가 후 <b id="compare-after">—</b></span>
       </div>
       <div class="compare-bar"><span class="bar-before" id="bar-before"></span><span class="bar-after" id="bar-after"></span></div>
       <p class="compare-note" id="compare-note"></p>
@@ -131,7 +140,6 @@
     <div class="tier-block">
       <div class="tier-head">
         <span class="field-label">누진 단계</span>
-        <span class="tier-badge" id="tier-badge">—</span>
       </div>
       <div class="tier-track" id="tier-track">
         <div class="tier-zone z1" data-tier="1"><span>1단계</span><small id="z1-label"></small></div>
@@ -154,12 +162,11 @@
   </section>
 
   <!-- 4. 멀티탭 안전 -->
-  <section class="card safety-card" aria-labelledby="h-safety">
-    <div class="card-head">
-      <span class="step" aria-hidden="true">4</span>
+  <section class="panel safety safety-card" id="safety" aria-labelledby="h-safety">
+    <header class="panel-head">
       <h2 id="h-safety">멀티탭 안전 진단</h2>
-    </div>
-    <p class="hint hint-top">위 목록에서 <strong>같은 멀티탭</strong>에 체크한 가전을 220V 한 회로에 동시에 쓸 때입니다.</p>
+      <p class="panel-sub">위 목록에서 <strong>같은 멀티탭</strong>에 체크한 가전을 220V 한 회로에 동시에 쓸 때입니다.</p>
+    </header>
 
     <div class="safety-empty" id="safety-empty">
       <p class="empty-title">아직 체크한 가전이 없어요</p>
@@ -183,12 +190,14 @@
       <div class="gauge" role="img" aria-labelledby="gauge-desc">
         <div class="gauge-track">
           <span class="gauge-fill" id="gauge-fill"></span>
+          <span class="gauge-tick" style="left:62.2%" aria-hidden="true"></span>
+          <span class="gauge-tick" style="left:88.9%" aria-hidden="true"></span>
           <span class="gauge-mark" id="gauge-mark"></span>
         </div>
         <div class="gauge-scale">
           <span style="left:0">0</span>
-          <span class="mid" style="left:62.2%">2,800W<br /><em>일반</em></span>
-          <span class="mid" style="left:88.9%">4,000W<br /><em>고용량 상한</em></span>
+          <span class="mid" style="left:62.2%">2,800W<em>일반</em></span>
+          <span class="mid" style="left:88.9%">4,000W<em>고용량</em></span>
         </div>
       </div>
       <p class="sr-only" id="gauge-desc"></p>
@@ -200,7 +209,7 @@
   </section>
 
   <!-- 요금 근거 -->
-  <details class="card basis" aria-labelledby="h-basis">
+  <details class="panel basis" aria-labelledby="h-basis">
     <summary id="h-basis">적용한 요금표와 계산 근거</summary>
     <div class="basis-body">
       <p class="basis-lead">한국전력 「주택용 전력」 요금표(2023년 11월 9일 시행분이 2026년 11월 현재까지 현행)와 기본공급약관 제67조를 기준으로 계산합니다.</p>

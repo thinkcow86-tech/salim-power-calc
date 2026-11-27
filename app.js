@@ -28,6 +28,27 @@
 
   var HEAT_IDS = { heater: 1, induction: 1, dryer: 1, kettle: 1, hairdryer: 1 };
 
+  /* ── 라인 아이콘 (외부 요청 0건, 24px 스트로크 1.5) ───────────── */
+  var ICONS = {
+    washer: '<rect x="4" y="3" width="16" height="18" rx="2.5"/><circle cx="12" cy="13" r="4"/><path d="M7 6.5h2M11 6.5h1.5"/>',
+    dryer: '<rect x="4" y="3" width="16" height="18" rx="2.5"/><circle cx="12" cy="13" r="4"/><path d="M10 12.5c.8-.9 1.7-.9 2.5 0s1.7.9 2.5 0M7 6.5h2"/>',
+    airfryer: '<path d="M5 9h14l-1.2 10.2a1.6 1.6 0 0 1-1.6 1.4H7.8a1.6 1.6 0 0 1-1.6-1.4z"/><path d="M5 12.5h14M9 9c0-3.2 6-3.2 6 0"/><path d="M10 16h4"/>',
+    microwave: '<rect x="3" y="5.5" width="18" height="13" rx="2"/><rect x="5.6" y="8.4" width="9" height="7.2" rx="1"/><path d="M17.2 9.5v.01M17.2 12v.01M17.2 14.5v.01"/>',
+    induction: '<rect x="3" y="5.5" width="18" height="13" rx="2"/><circle cx="9.5" cy="12" r="3"/><circle cx="9.5" cy="12" r="1"/><path d="M15.5 10h2.5M15.5 14h2.5"/>',
+    kettle: '<path d="M7.5 9h9l-1 9.5a1.5 1.5 0 0 1-1.5 1.3h-4a1.5 1.5 0 0 1-1.5-1.3z"/><path d="M8.5 9l.8-3.5h5.4L15.5 9"/><path d="M16.5 11h1.8a2 2 0 0 1 0 4h-1.2"/>',
+    heater: '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8.5 8.5v7M12 8.5v7M15.5 8.5v7"/>',
+    blanket: '<rect x="3.5" y="6" width="17" height="12" rx="2"/><path d="M3.5 11h17M9.5 6v12M14.5 6v12"/><path d="M6 20h12"/>',
+    dehumidifier: '<rect x="5" y="3.5" width="14" height="17" rx="3"/><path d="M12 8.5c1.9 2.3 2.8 3.5 2.8 4.7a2.8 2.8 0 1 1-5.6 0c0-1.2.9-2.4 2.8-4.7z"/><path d="M9 17.5h6"/>',
+    fridge: '<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M6 10h12"/><path d="M9 5.5v2.5M9 12.5v3"/>',
+    tv: '<rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M9 20h6M12 16.5V20"/>',
+    pc: '<rect x="3" y="4.5" width="18" height="11" rx="1.5"/><path d="M9 20h6M12 15.5V20"/>',
+    purifier: '<rect x="6" y="3" width="12" height="18" rx="3"/><circle cx="12" cy="12" r="2.6"/><path d="M9.5 6.5h5M9.5 17.5h5"/>',
+    fan: '<circle cx="12" cy="10.5" r="6.5"/><circle cx="12" cy="10.5" r="1.4"/><path d="M12 17v3.5M8.5 20.5h7"/><path d="M12 10.5l3.2-2.6"/>',
+    hairdryer: '<path d="M4 9.5h8a2 2 0 0 1 2 2v1a2 2 0 0 1-2 2H4z"/><path d="M14 10.5l6-2v8.5l-6-2"/><path d="M7 14.5V19"/>',
+    robot: '<circle cx="12" cy="13" r="7"/><path d="M9 13h6M12 6V3.5"/><circle cx="12" cy="3" r="0.6"/>',
+    plug: '<path d="M9 3v4M15 3v4"/><path d="M6 7h12v4a6 6 0 0 1-12 0z"/><path d="M12 17v4"/>'
+  };
+
   var state = {
     type: 'low',
     season: 'other',
@@ -85,6 +106,12 @@
   }
 
   /* ── 프리셋 렌더 ──────────────────────────────────── */
+  function iconSvg(id) {
+    var body = ICONS[id] || ICONS.plug;
+    return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + body + '</svg>';
+  }
+  var CHECK_SVG = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8.4l3.3 3.3L13 4.8"/></svg>';
+
   function renderPresets() {
     var box = $('#presets');
     box.innerHTML = '';
@@ -96,9 +123,10 @@
       b.setAttribute('aria-pressed', 'false');
       b.setAttribute('aria-label', p.name + ' ' + fmt(p.w) + 'W 추가');
       b.innerHTML =
-        '<span class="p-emoji" aria-hidden="true">' + p.emoji + '</span>' +
+        '<span class="p-ic p-emoji" aria-hidden="true">' + iconSvg(p.id) + '</span>' +
         '<span class="p-name">' + p.name + '</span>' +
-        '<span class="p-w">' + fmt(p.w) + 'W</span>';
+        '<span class="p-w">' + fmt(p.w) + 'W</span>' +
+        '<span class="p-check" aria-hidden="true">' + CHECK_SVG + '</span>';
       b.addEventListener('click', function () { togglePreset(p); });
       box.appendChild(b);
     });
@@ -158,7 +186,7 @@
       var head = document.createElement('div');
       head.className = 'item-head';
       head.innerHTML =
-        '<span class="item-emoji" aria-hidden="true">' + it.emoji + '</span>' +
+        '<span class="item-emoji" aria-hidden="true">' + iconSvg(it.presetId || 'plug') + '</span>' +
         '<span class="item-name"><span>' + escapeHtml(it.name) + '</span><small></small></span>';
       var remove = document.createElement('button');
       remove.type = 'button';
@@ -356,8 +384,9 @@
     renderSafety();
 
     /* 하단 고정 바 */
-    $('#sticky-delta').textContent = hasItems ? (a.delta >= 0 ? '+' : '−') + won(Math.abs(a.delta)) : '0원';
-    $('#sticky-delta').style.color = a.delta > 0 ? '#f04452' : '#1b64da';
+    var stickyDelta = $('#sticky-delta');
+    stickyDelta.textContent = hasItems ? (a.delta >= 0 ? '+' : '−') + won(Math.abs(a.delta)) : '0원';
+    stickyDelta.classList.toggle('up', a.delta > 0);
   }
 
   function renderSafety() {
@@ -542,6 +571,22 @@
     setType('low');
     setSeason('other');
     setBase(300);
+    setupStickyAutoHide();
+  }
+
+  /* 결과 카드가 화면에 보이면 같은 정보를 두 번 보여주지 않도록 하단 바를 잠시 내린다 */
+  function setupStickyAutoHide() {
+    var sticky = document.getElementById('sticky');
+    var card = document.getElementById('result-card');
+    if (!sticky || !card || !('IntersectionObserver' in window)) return;
+    try {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          sticky.classList.toggle('hide', e.isIntersecting);
+        });
+      }, { rootMargin: '-12% 0px -25% 0px', threshold: 0.01 });
+      io.observe(card);
+    } catch (e) { /* 관측이 막힌 브라우저에서는 늘 보이는 바가 그대로 쓰인다 */ }
   }
 
   if (document.readyState === 'loading') {
