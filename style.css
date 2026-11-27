@@ -37,6 +37,7 @@ html {
 
 body {
   margin: 0;
+  container-type: inline-size; /* 폭 기준 반응형은 뷰포트가 아니라 이 위젯의 폭을 따른다 */
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font);
@@ -1057,12 +1058,12 @@ input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; marg
 }
 
 /* ── 반응형 ────────────────────────────────────────── */
-@media (min-width: 720px) {
+@container (min-width: 720px) {
   .presets { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .panel { padding: 28px; }
 }
 
-@media (min-width: 1024px) {
+@container (min-width: 1024px) {
   .wrap { padding: 0 32px; }
   .hero { padding: 64px 0 40px; }
   .grid {
@@ -1089,11 +1090,13 @@ input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; marg
   .safety .limits { gap: 10px; }
 }
 
-@media (min-width: 1024px) and (min-height: 880px) {
-  .result { position: sticky; top: 24px; }
+@media (min-height: 880px) {
+  @container (min-width: 1024px) {
+    .result { position: sticky; top: 24px; }
+  }
 }
 
-@media (max-width: 420px) {
+@container (max-width: 420px) {
   .wrap { padding: 0 16px; }
   .panel { padding: 18px; border-radius: 12px; }
   .hero { padding: 32px 0 24px; }
@@ -1105,7 +1108,7 @@ input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; marg
   .item-controls label { font-size: 12px; }
 }
 
-@media (max-width: 340px) {
+@container (max-width: 340px) {
   .presets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .seg-sub { display: none; }
   .panel { padding: 14px; }

@@ -32,6 +32,7 @@
 #pcc-app, #pcc-app * { box-sizing: border-box; }
 #pcc-app {
   margin: 0;
+  container-type: inline-size; /* \D3ED  \AE30 \C900  \BC18 \C751 \D615 \C740  \BDF0 \D3EC \D2B8 \AC00  \C544 \B2C8 \B77C  \C774  \C704 \C82F \C758  \D3ED \C744  \B530 \B978 \B2E4  */
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font);
@@ -1017,12 +1018,12 @@
   text-align: center;
 }
 /* \2500 \2500  \BC18 \C751 \D615  \2500 \2500 \2500 \2500 \2500 \2500 \2500 \2500 \2500 \2500 \2500 \2500 \2500 \2500 \2500 \2500 \2500 \2500 \2500 \2500 \2500 \2500 \2500 \2500 \2500 \2500 \2500 \2500 \2500 \2500 \2500 \2500 \2500 \2500 \2500 \2500 \2500 \2500 \2500 \2500 \2500 \2500  */
-@media (min-width: 720px) {
+@container (min-width: 720px) {
 #pcc-app .presets { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 #pcc-app .panel { padding: 28px; }
 
 }
-@media (min-width: 1024px) {
+@container (min-width: 1024px) {
 #pcc-app .wrap { padding: 0 32px; }
 #pcc-app .hero { padding: 64px 0 40px; }
 #pcc-app .grid {
@@ -1049,11 +1050,14 @@
 #pcc-app .safety .limits { gap: 10px; }
 
 }
-@media (min-width: 1024px) and (min-height: 880px) {
+@media (min-height: 880px) {
+@container (min-width: 1024px) {
 #pcc-app .result { position: sticky; top: 24px; }
 
+  }
+
 }
-@media (max-width: 420px) {
+@container (max-width: 420px) {
 #pcc-app .wrap { padding: 0 16px; }
 #pcc-app .panel { padding: 18px; border-radius: 12px; }
 #pcc-app .hero { padding: 32px 0 24px; }
@@ -1065,7 +1069,7 @@
 #pcc-app .item-controls label { font-size: 12px; }
 
 }
-@media (max-width: 340px) {
+@container (max-width: 340px) {
 #pcc-app .presets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 #pcc-app .seg-sub { display: none; }
 #pcc-app .panel { padding: 14px; }
