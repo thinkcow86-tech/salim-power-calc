@@ -282,8 +282,8 @@ input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; marg
 
 .range {
   width: 100%;
-  margin: 18px 0 0;
-  height: 28px;
+  margin: 12px 0 0;
+  height: 44px;
   background: transparent;
   accent-color: var(--accent);
 }
@@ -359,7 +359,7 @@ input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; marg
   justify-content: flex-start;
   gap: 2px;
   min-height: 96px;
-  padding: 12px;
+  padding: 12px 10px;
   border: 1px solid var(--line);
   border-radius: var(--r-sm);
   background: var(--surface);
@@ -384,13 +384,12 @@ input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; marg
 .p-ic svg { display: block; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .preset[aria-pressed="true"] .p-ic { color: var(--accent-ink); }
 .p-name {
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 500;
   line-height: 1.3;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  word-break: keep-all;
   max-width: 100%;
+  overflow: hidden;
 }
 .p-w {
   font-size: 13px;
@@ -570,7 +569,7 @@ input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; marg
 .input-suffix input {
   width: 100%;
   min-width: 0;
-  min-height: 42px;
+  min-height: 44px;
   padding: 8px 0;
   border: 0;
   background: transparent;
@@ -1030,7 +1029,7 @@ input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; marg
   border-top: 1px solid var(--line);
   transition: transform 0.22s ease, opacity 0.22s ease;
 }
-.sticky.hide { transform: translateY(115%); opacity: 0; pointer-events: none; }
+.sticky.hide, .sticky.idle { transform: translateY(115%); opacity: 0; pointer-events: none; }
 .sticky-inner {
   display: flex;
   align-items: center;
@@ -1112,8 +1111,7 @@ input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; marg
   .hero { padding: 32px 0 24px; }
   .hero-facts > div { padding: 10px 16px 10px 0; margin-right: 16px; }
   .presets { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-  .preset { min-height: 92px; padding: 10px; }
-  .p-name { font-size: 14px; }
+  .preset { min-height: 92px; padding: 10px 8px; }
   .affiliate-grid { grid-template-columns: 1fr; }
   .item-controls { gap: 6px; }
   .item-controls label { font-size: 12px; }
@@ -2045,6 +2043,9 @@ a:focus-visible {
     var stickyDelta = $('#sticky-delta');
     stickyDelta.textContent = hasItems ? (a.delta >= 0 ? '+' : '−') + won(Math.abs(a.delta)) : '0원';
     stickyDelta.classList.toggle('up', a.delta > 0);
+    /* 아직 아무것도 고르지 않았으면 하단 바는 내려 둔다 */
+    var anyPick = state.items.some(function (it) { return it.multitap; });
+    $('#sticky').classList.toggle('idle', !hasItems && !anyPick);
   }
 
   function renderSafety() {

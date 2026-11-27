@@ -387,6 +387,9 @@
     var stickyDelta = $('#sticky-delta');
     stickyDelta.textContent = hasItems ? (a.delta >= 0 ? '+' : '−') + won(Math.abs(a.delta)) : '0원';
     stickyDelta.classList.toggle('up', a.delta > 0);
+    /* 아직 아무것도 고르지 않았으면 하단 바는 내려 둔다 */
+    var anyPick = state.items.some(function (it) { return it.multitap; });
+    $('#sticky').classList.toggle('idle', !hasItems && !anyPick);
   }
 
   function renderSafety() {
