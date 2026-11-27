@@ -601,7 +601,7 @@ input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; marg
 /* ── 결과 ───────────────────────────────────────────── */
 .result .panel-head { align-items: center; }
 .result .panel-head .tier-badge { margin-left: auto; }
-.big-money { padding-bottom: 18px; }
+.big-money { padding-bottom: 20px; }
 .big-label { font-size: 13px; font-weight: 600; color: var(--ink-faint); }
 .big-value {
   display: block;
@@ -660,7 +660,7 @@ input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; marg
 }
 .compare-note { margin: 0; font-size: 13px; color: var(--ink-faint); }
 
-.tier-block { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line-soft); }
+.tier-block { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--line-soft); }
 .tier-head {
   display: flex;
   align-items: center;
@@ -712,12 +712,13 @@ input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; marg
 .tier-zone.active { background: var(--accent-tint); color: var(--accent-ink); font-weight: 600; }
 .tier-marker {
   position: absolute;
-  top: -3px;
-  height: 6px;
+  top: -4px;
+  height: 14px;
   width: 2px;
   margin-left: -1px;
   border-radius: 1px;
   background: var(--ink-faint);
+  box-shadow: 0 0 0 1px var(--surface);
   z-index: 3;
 }
 .tier-marker.before { background: var(--ink-soft); }
