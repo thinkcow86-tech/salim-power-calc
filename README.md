@@ -136,15 +136,17 @@ git push -u origin main
 
 ### C. 살림비용노트(Blogger)에 넣기
 
-**지금 배포된 상태 (2026-11-20)**
+**지금 배포된 상태 (2026-12-01)**
 
 | 배포처 | 주소 |
 | --- | --- |
-| GitHub Pages (단독 링크) | https://thinkcow86-tech.github.io/salim-power-calc/ |
+| **Cloudflare Pages (대표 URL)** | https://salim-power-calc.pages.dev/ |
+| GitHub Pages (이전 단독 링크, 계속 열림) | https://thinkcow86-tech.github.io/salim-power-calc/ |
 | GitHub 저장소 | https://github.com/thinkcow86-tech/salim-power-calc |
-| 살림비용노트 도구 페이지 | https://salimcostnote.blogspot.com/p/blog-page_20.html |
+| 살림비용노트 도구 페이지 (임베드) | https://salimcostnote.blogspot.com/p/blog-page_20.html |
 
-GitHub Pages 는 `main` 브랜치 루트를 그대로 서빙한다. 파일을 고치면 저장소에 반영 → Pages 자동 재빌드 순서.
+대표 URL 은 Cloudflare Pages 다(2026-12-01 결정). 단독 링크로 안내할 때는 이 주소를 쓰고, `index.html` 의 canonical 도 같은 주소를 가리킨다. GitHub Pages 주소는 예전 링크라 지우지 않고 그대로 둔다.
+Cloudflare Pages 와 GitHub Pages 모두 `main` 브랜치 루트를 그대로 서빙한다. 파일을 고치면 저장소에 반영 → 두 곳 모두 자동 재빌드 순서.
 
 **Blogger 페이지 갱신 절차 (실제로 쓴 방법)**
 
